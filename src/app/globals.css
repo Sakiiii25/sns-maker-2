@@ -1,49 +1,734 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* 基本的な設定（余白をなくしたり、分かりやすくしたりする） */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* 画面全体の設定 */
+body {
+  /* ゴシックで美しいフォント（文字の形）を設定します */
+  font-family: 'Cinzel', 'Noto Serif JP', serif;
+  background-color: #f7f9fc;
+  /* 柔らかいオフホワイト（少し青みのある白） */
+  /* オフホワイトのグラデーションで、明るく清潔感のある背景にします */
+  background: linear-gradient(135deg, #f7f9fc 0%, #ffffff 100%);
+  min-height: 100vh;
+  /* 画面の高さいっぱいにする */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  /* コンテンツが増えても上を基準にして下へ伸びるようにする */
+  overflow-y: auto;
+  /* 縦方向にスクロールできるようにする */
+  position: relative;
+  color: #333333;
+  /* 文字の色を濃いグレーにして読みやすくします */
+  padding: 60px 0;
+  /* 上下に十分な隙間を作ることで、一番下までスクロールしやすくする */
+}
+
+/* -------------------------------------
+  動く背景の飾り（まるい形）
+-------------------------------------- */
+.bg-shape {
+  position: absolute;
+  border-radius: 50%;
+  /* まん丸にする */
+  filter: blur(80px);
+  /* ぼやかして光のようにする */
+  z-index: 0;
+  /* 一番後ろに置く */
+}
+
+.shape1 {
+  width: 400px;
+  height: 400px;
+  /* 薄いブルーグレーの光で、クリーンな印象にします */
+  background: rgba(160, 200, 255, 0.2);
+  top: -100px;
+  left: -50px;
+  animation: float1 10s infinite alternate ease-in-out;
+  /* ゆらゆら動かす */
+}
+
+.shape2 {
+  width: 500px;
+  height: 500px;
+  /* 少しだけピンクや温かみのある白の光です */
+  background: rgba(255, 230, 230, 0.3);
+  bottom: -150px;
+  right: -100px;
+  animation: float2 12s infinite alternate ease-in-out;
+}
+
+/* ゆらゆら動くアニメーションの作り方 */
+@keyframes float1 {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate(50px, 50px) scale(1.1);
   }
 }
 
-html {
-  height: 100%;
+@keyframes float2 {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate(-50px, -50px) scale(0.9);
+  }
 }
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  min-height: 100%;
+/* -------------------------------------
+  真ん中のメインの箱（すりガラスのようなデザイン）
+-------------------------------------- */
+.glass-panel {
+  /* 白い半透明の箱にして、クリーンな透明感を出します */
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  /* 後ろをぼかす（すりガラス効果） */
+  -webkit-backdrop-filter: blur(20px);
+  /* 枠線を薄いグレーにします */
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  /* 少し角ばった丸みにしてスタイリッシュに */
+  padding: 40px;
+  width: 90%;
+  max-width: 600px;
+  margin: auto 0;
+  /* 短い時は真ん中、長い時は上下に余白を持たせる */
+  /* 柔らかい影をつけて、少し浮かび上がるようにします */
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+  z-index: 1;
+  /* 背景よりも前に出す */
   display: flex;
   flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  gap: 30px;
+  /* 中の要素のすきま */
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
+/* 一番上のタイトル部分 */
+header {
+  text-align: center;
+}
+
+header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+  /* 文字の間隔を少しあける */
+  /* クリーンな濃いグレーのグラデーションにします */
+  background: linear-gradient(90deg, #333333, #555555);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+header p {
+  font-size: 14px;
+  color: #666;
+  /* 落ち着いたグレー */
+}
+
+/* 入力する部分のまとまり */
+.input-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 項目のタイトル（ラベル） */
+.form-group label {
+  font-weight: 700;
+  font-size: 14px;
+  display: block;
+  margin-bottom: 8px;
+  color: #555;
+  letter-spacing: 1px;
+}
+
+/* 2つの入力欄を横に並べるための設定 */
+.form-row {
+  display: flex;
+  gap: 15px;
+}
+
+.form-row .form-group {
+  flex: 1;
+  /* 横幅を均等に分ける */
+}
+
+/* 入力欄（テキストとリスト）の共通デザイン */
+input[type="text"],
+select {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 8px;
+  /* 角を少しだけ丸く */
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  /* 薄いグレーの枠線 */
+  background: #ffffff;
+  /* 白い背景 */
+  font-size: 15px;
+  font-family: inherit;
+  color: #333;
+  /* 入力する文字は濃いグレー */
+  outline: none;
+  /* クリックした時の青い枠を消す */
+  transition: all 0.3s;
+  /* ゆっくり変化させる */
+}
+
+/* テキスト入力欄とアイコンを重ねるための枠 */
+.input-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* 入力欄の右側にアイコン用のすきまをあける */
+.input-with-icon input[type="text"] {
+  padding-right: 45px;
+}
+
+/* 入力欄の中にあるカメラボタン */
+.inline-upload-btn {
+  position: absolute;
+  right: 10px;
+  color: #888;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+
+.inline-upload-btn:hover {
+  color: #4A90E2;
+  background: #f0f8ff;
+}
+
+/* 実際のファイルのinputは隠して、上のラベルをクリックさせる */
+.hidden-input {
+  display: none;
+}
+
+/* 入力欄をクリックした時（フォーカス）のアクション */
+input[type="text"]:focus,
+select:focus {
+  border-color: #4A90E2;
+  /* クリックされたら枠線を青にして目立たせる */
+  box-shadow: 0 0 0 4px rgba(74, 144, 226, 0.1);
+  /* 青い光の影をつける */
+}
+
+/* -------------------------------------
+  ボタンのデザイン
+-------------------------------------- */
+/* 魔法をかけるボタン（メインのボタン） */
+.magic-btn {
+  /* 爽やかな青いグラデーション */
+  background: linear-gradient(135deg, #4A90E2 0%, #007AFF 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 16px;
+  font-size: 16px;
+  font-family: inherit;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  /* マウスをのせたら指マークにする */
+  box-shadow: 0 4px 15px rgba(0, 122, 255, 0.3);
+  transition: all 0.3s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  /* 文字とぐるぐるのすきま */
+}
+
+/* ボタンにマウスを乗せた時 */
+.magic-btn:hover {
+  transform: translateY(-2px);
+  /* 少し上に動かす */
+  box-shadow: 0 6px 20px rgba(0, 122, 255, 0.4);
+}
+
+/* ボタンを押した時 */
+.magic-btn:active {
+  transform: translateY(1px);
+  /* 少し下げる */
+  box-shadow: 0 2px 10px rgba(0, 122, 255, 0.3);
+}
+
+/* もう一つのボタン（コピー用） */
+.secondary-btn {
+  background: #ffffff;
+  /* 背景を白にする */
+  color: #4A90E2;
+  border: 1px solid #4A90E2;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 15px;
+}
+
+.secondary-btn:hover {
+  background: #f0f8ff;
+}
+
+/* -------------------------------------
+  結果を表示する部分
+-------------------------------------- */
+.result-section {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  padding-top: 20px;
+}
+
+/* 最初は隠しておくための仕掛け */
+.hidden {
+  display: none !important;
+}
+
+.result-card {
+  background: rgba(255, 255, 255, 0.9);
+  /* 白いカード */
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.result-card h3 {
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.generated-text {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #333;
+  /* 読みやすい濃いグレー */
+  background: rgba(245, 245, 245, 0.8);
+  /* 薄いグレーの背景 */
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  white-space: pre-wrap;
+  /* 改行をそのまま表示する */
+  font-family: inherit;
+}
+
+/* -------------------------------------
+  画像加工エリアのデザイン
+-------------------------------------- */
+.upload-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+/* アップロードボタンの見た目 */
+.upload-btn-large {
+  background: #f0f8ff;
+  /* 薄い青色 */
+  color: #4A90E2;
+  /* 爽やかな青 */
+  border: 2px dashed #4A90E2;
+  /* 点線の大きな枠 */
+  border-radius: 12px;
+  padding: 40px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  /* 横幅いっぱいに広げる */
+  max-width: 400px;
+}
+
+.upload-btn-large:hover {
+  background: #e6f2ff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(74, 144, 226, 0.15);
+}
+
+.upload-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fff;
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  box-shadow: 0 4px 10px rgba(74, 144, 226, 0.2);
+}
+
+.upload-text {
+  text-align: center;
+  color: #4A90E2;
+}
+
+.editor-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  align-items: center;
+  margin-top: 15px;
+}
+
+/* キャンバス（写真）の周りの枠 */
+.canvas-wrapper {
+  width: 100%;
+  max-width: 400px;
+  background: #eee;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* キャンバス本体 */
+#image-canvas {
+  width: 100%;
+  /* 横幅いっぱいに広げる */
+  height: auto;
+  display: block;
+}
+
+/* フィルター（加工）効果のCSS */
+/* JavaScript側でクラスを付け替えたり、Canvasに直接描画したりします */
+.filter-slr {
+  /* 一眼レフ風：コントラストを少し上げて、周りを暗くする（ビネットはJSでやりますが、CSSでも色味を調整） */
+  filter: contrast(1.1) saturate(1.2);
+}
+
+.filter-purikura {
+  /* プリクラ風：明るくふんわりさせて、少しピンク色にする */
+  filter: brightness(1.2) contrast(0.9) saturate(1.3) sepia(0.2) hue-rotate(-10deg);
+}
+
+/* フィルターを選ぶボタンのこと */
+.filter-label {
+  font-size: 14px;
+  font-weight: bold;
+  color: #555;
+  margin-top: 10px;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  /* 画面が狭いときは折り返す */
+}
+
+.filter-btn {
+  background: #fff;
+  border: 1px solid #ccc;
+  color: #555;
+  padding: 8px 16px;
+  border-radius: 20px;
+  /* 丸っこいボタン */
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+/* 選択されている（アクティブな）フィルターのボタン */
+.filter-btn.active {
+  background: #4A90E2;
+  color: #fff;
+  border-color: #4A90E2;
+}
+
+.filter-btn:hover:not(.active) {
+  background: #f5f5f5;
+}
+
+.download-btn {
+  width: 100%;
+  margin-top: 20px;
+  /* 保存ボタンなので少し目立つ色（緑系など）にしてもOKですが、今回は青の枠線ボタンを利用します */
+}
+
+/* -------------------------------------
+  読み込み中のぐるぐるアニメーション
+-------------------------------------- */
+.loader {
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: #fff;
+  /* 白い線で回るようにする */
+  animation: spin 1s ease-in-out infinite;
+  /* ずっと回し続ける */
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* -------------------------------------
+  プレビュー画面（最終確認）のデザイン
+-------------------------------------- */
+.smartphone-frame {
+  background: #000;
+  border-radius: 40px;
+  padding: 12px 12px 24px 12px;
+  margin: 20px auto;
+  max-width: 320px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2), inset 0 0 0 4px #444;
+  position: relative;
+}
+
+.smartphone-speaker {
+  width: 60px;
+  height: 6px;
+  background: #333;
+  border-radius: 3px;
+  margin: 0 auto 12px auto;
+}
+
+.post-preview-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 16px;
+  text-align: left;
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+}
+
+.preview-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.preview-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #d1d5db;
+  /* デフォルトのグレーアイコン */
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.preview-user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.preview-name {
+  font-weight: bold;
+  font-size: 15px;
+  color: #14171a;
+}
+
+.preview-id {
+  font-size: 14px;
+  color: #657786;
+}
+
+/* プレビューの中身（画像とテキスト）の親要素 */
+.preview-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-grow: 1;
+}
+
+.preview-text {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #14171a;
+  white-space: pre-wrap;
+  /* 改行をそのまま表示する */
   margin: 0;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+.preview-image-container {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e1e8ed;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+.preview-image-container img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ダミーのいいね・シェアアイコン */
+.preview-action-icons {
+  display: flex;
+  gap: 24px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #eee;
+  color: #657786;
+  font-size: 16px;
+}
+
+/* --- SNSごとのレイアウト切り替え --- */
+
+/* Twitter風: 文章が上、画像が下 */
+.layout-twitter .preview-content {
+  flex-direction: column;
+}
+
+/* Instagram風: 画像が上、文章が下。アイコン群の位置も画像の下へ */
+.layout-instagram .preview-content {
+  flex-direction: column-reverse;
+}
+
+.layout-instagram .preview-image-container {
+  border-radius: 4px;
+  /* インスタはカクカク */
+  border: none;
+  margin: 0 -16px;
+  /* 枠いっぱいまで広げる */
+  width: calc(100% + 32px);
+  max-width: none;
+}
+
+.layout-instagram .preview-action-icons {
+  border-top: none;
+  padding-top: 0;
+  margin-top: 8px;
+  margin-bottom: 8px;
+  order: -1;
+  /* Instagram風の時はヘッダーとコンテンツの間（画像のすぐ下）に配置したいが、簡易的にここに置く */
+}
+
+/* -------------------------------------
+  履歴コーナーのデザイン
+-------------------------------------- */
+.history-section {
+  margin-top: 40px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.history-header h3 {
+  font-size: 16px;
+  color: #555;
+}
+
+.clear-btn {
+  background: none;
+  border: none;
+  color: #e74c3c;
+  /* 赤色で注意喚起 */
+  font-size: 12px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.clear-btn:hover {
+  color: #c0392b;
+}
+
+.no-history {
+  text-align: center;
+  color: #999;
+  font-size: 14px;
+  padding: 20px 0;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 300px;
+  overflow-y: auto;
+  /* 履歴が増えたらここだけスクロールできるようにする */
+  padding-right: 5px;
+}
+
+/* 履歴1件ごとのカード */
+.history-item {
+  display: flex;
+  gap: 15px;
+  background: #fff;
+  border-radius: 8px;
+  padding: 15px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+  transition: all 0.2s;
+  align-items: center;
+}
+
+.history-item:hover {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  transform: translateY(-1px);
+}
+
+/* 履歴のサムネイル写真 */
+.history-image {
+  width: 60px;
+  height: 60px;
+  border-radius: 4px;
+  object-fit: cover;
+  background: #eee;
+  flex-shrink: 0;
+  /* 写真が潰れないようにする */
+}
+
+/* 履歴のテキスト部分 */
+.history-text {
+  font-size: 13px;
+  color: #444;
+  line-height: 1.4;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  /* はみ出した文章は「...」で3行で省略する */
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.history-date {
+  font-size: 11px;
+  color: #999;
+  margin-bottom: 4px;
+  display: block;
 }
